@@ -1,0 +1,37 @@
+========================================================================
+SWYNEX SECURITY ANALYST INTERNSHIP - TASK 02 VALIDATION TEST LOG
+Intern / Author : Akshat Jain
+Executed (UTC)  : 2026-12-12 10:39:41 UTC
+Data Classification: Synthetic practice inputs only (no real PII/assets)
+========================================================================
+
+--- [T01] Normal input (input/practice-data.csv, 24 records) ---
+Command   : python3 scripts/analyze_network_logs.py --input input/practice-data.csv --baseline input/task01-asset-register.csv --summary-output output/log-analysis-by-asset.csv --triage-output output/alert-triage-log.csv
+Exit Code : 0
+Status    : PASS
+Output    :
+SUCCESS: Analyzed 24 alerts across 3 assets (['LAB-01', 'LAB-02', 'LAB-03']). Identified 7 false-positive candidates.
+
+--- [T02] Missing or empty input (tests/test-empty-input.csv, 0 data rows) ---
+Command   : python3 scripts/analyze_network_logs.py --input tests/test-empty-input.csv --baseline input/task01-asset-register.csv --summary-output evidence/tmp-t02-summary.csv --triage-output evidence/tmp-t02-triage.csv
+Exit Code : 1
+Status    : PASS
+Output    :
+ERROR: Input CSV contains 0 data records (empty input).
+
+--- [T03] Constraint violation (tests/test-constraint-violation.csv: UNAUTH-99 & invalid decision 'bypass') ---
+Command   : python3 scripts/analyze_network_logs.py --input tests/test-constraint-violation.csv --baseline input/task01-asset-register.csv --summary-output evidence/tmp-t03-summary.csv --triage-output evidence/tmp-t03-triage.csv
+Exit Code : 1
+Status    : PASS
+Output    :
+ERROR: Validation failed:
+  - Row 2: Constraint violation — asset 'UNAUTH-99' is not in Task 01 baseline assets ['LAB-01', 'LAB-02', 'LAB-03'].
+  - Row 3: Constraint violation — decision 'bypass' not in ['allow', 'deny', 'review'].
+
+--- [T04] Missing field without silent fill (tests/test-missing-field.csv: blank decision) ---
+Command   : python3 scripts/analyze_network_logs.py --input tests/test-missing-field.csv --baseline input/task01-asset-register.csv --summary-output evidence/tmp-t04-summary.csv --triage-output evidence/tmp-t04-triage.csv
+Exit Code : 1
+Status    : PASS
+Output    :
+ERROR: Validation failed:
+  - Row 2: Missing/empty value in required field 'decision' (missing values are never silently replaced).

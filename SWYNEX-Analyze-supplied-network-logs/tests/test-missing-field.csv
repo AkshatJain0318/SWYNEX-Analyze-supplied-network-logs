@@ -1,0 +1,2 @@
+event_id,asset,service,severity,event_type,decision
+EVENT-9001,LAB-02,Installation,low,access_denied,

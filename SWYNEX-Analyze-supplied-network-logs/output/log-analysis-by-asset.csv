@@ -1,0 +1,4 @@
+asset,owner_id_synthetic,owner_role_synthetic,total_alerts,false_positive_count,false_positive_rate_pct,confirmed_block_count,needs_investigation_count,severity_high,severity_medium,severity_low,top_event_types,false_positive_event_ids,high_severity_fp_ids,data_classification
+LAB-01,SYNTH-OWN-01,Synthetic Lab Consultation Lead,8,1,12.5,2,5,3,3,2,access_denied(3); configuration_change(4); login(1),EVENT-0024,none,synthetic_practice_data
+LAB-02,SYNTH-OWN-02,Synthetic Lab Operations Lead,10,5,50.0,1,4,4,0,6,access_denied(4); configuration_change(3); login(3),EVENT-0001; EVENT-0004; EVENT-0010; EVENT-0015; EVENT-0022,EVENT-0004; EVENT-0022,synthetic_practice_data
+LAB-03,SYNTH-OWN-03,Synthetic Lab Maintenance Lead,6,1,16.7,2,3,3,1,2,access_denied(1); configuration_change(4); login(1),EVENT-0007,none,synthetic_practice_data

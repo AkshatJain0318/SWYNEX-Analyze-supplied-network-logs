@@ -1,0 +1,3 @@
+event_id,asset,service,severity,event_type,decision
+EVENT-9901,UNAUTH-99,Repair,high,login,deny
+EVENT-9902,LAB-01,Consultation,high,login,bypass
